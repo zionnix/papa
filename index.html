@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Papa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f1ea;
+            font-family: 'Times New Roman', Times, serif;
+            overflow: hidden;
+            /* Empêche les rebonds bizarres sur mobile */
+            touch-action: manipulation;
+        }
+
+        .scene {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            cursor: pointer;
+        }
+
+        /* ENVELOPPE */
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #e29513;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease 1.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .envelope-text {
+            font-family: 'Dancing Script', cursive;
+            color: #5d3a00;
+            font-size: 1.3rem;
+            text-align: center;
+            z-index: 15;
+            padding: 15px;
+            pointer-events: none;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 90px solid #cf8910;
+            transform-origin: top;
+            transition: transform 0.5s ease;
+            z-index: 30;
+        }
+
+        /* ANIMATION PAPIER */
+        .paper-animation {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: white;
+            z-index: 5;
+            opacity: 0;
+            transition: transform 1s ease 0.5s, opacity 0.3s ease 0.5s;
+        }
+
+        /* LETTRE FINALE RESPONSIVE */
+        .final-letter {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90vw; /* Utilise 90% de la largeur de l'écran */
+            max-width: 600px;
+            max-height: 80vh; /* Garde une marge en haut et en bas */
+            background: white;
+            padding: 40px 25px; /* Padding réduit pour mobile */
+            box-sizing: border-box;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 100;
+            overflow-y: auto; /* Permet de scroller le texte */
+            text-align: justify;
+            line-height: 1.6;
+            transition: all 0.8s ease 1.3s;
+            -webkit-overflow-scrolling: touch; /* Scroll fluide iOS */
+        }
+
+        /* Ajustements textes pour mobile */
+        .final-letter h2 {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+        }
+
+        .final-letter p {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+
+        /* ÉTATS OUVERTS */
+        .is-open .envelope::before { transform: rotateX(180deg); }
+        .is-open .envelope { opacity: 0; pointer-events: none; }
+        .is-open .paper-animation { opacity: 1; transform: translateY(-350px); }
+        .is-open .final-letter { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
+
+        /* COEURS INFINIS */
+        .heart {
+            position: fixed;
+            z-index: 150;
+            animation: fly 4s linear forwards;
+            color: #c0392b;
+            pointer-events: none;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(110vh); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-15vh); opacity: 0; }
+        }
+
+        .hint {
+            position: absolute;
+            bottom: -50px;
+            width: 100%;
+            text-align: center;
+            color: #8e734b;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        /* Media Query pour écrans très petits */
+        @media (max-width: 400px) {
+            .scene { width: 240px; height: 160px; }
+            .envelope::before { border-left-width: 120px; border-right-width: 120px; border-top-width: 80px; }
+            .envelope-text { font-size: 1.1rem; }
+            .final-letter { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scene" id="card" onclick="openEnvelope()">
+        <div class="envelope">
+            <div class="envelope-text">Pour le meilleur des papas</div>
+        </div>
+        <div class="paper-animation"></div>
+        <div class="hint">Cliquer sur l'enveloppe</div>
+
+        <div class="final-letter">
+            <h2 style="text-align: center; font-weight: normal;">Joyeux anniversaire Papa</h2>
+            
+            <p>...et surtout, joyeux 50 ans.</p>
+            <p>Aujourd’hui, ce n’est pas juste un anniversaire comme les autres. 50 ans, c’est une étape importante. C’est un âge qui représente beaucoup : l’expérience, les souvenirs, la force, et surtout tout ce que tu as construit autour de toi.</p>
+            <p>Papa, tu es quelqu’un sur qui on peut compter. Quelqu’un qui a toujours été là, dans les bons moments comme dans les plus difficiles. Tu as donné énormément, souvent sans rien demander en retour. Et aujourd’hui, c’est à nous de te dire merci.</p>
+            <p>Et bon… 50 ans, ça veut aussi dire une chose très importante : cette année, tu vas sûrement découvrir la joie du contrôle de la prostate…</p>
+            <p>On va dire que c’est le seul moment où tu peux vraiment affirmer que tu vas chez le médecin et qu’on te prend au sérieux jusqu’au bout, surtout quand tu reviendras les jambes écartées.</p>
+            <p>À 50 ans, tu n’es pas vieux. Tu es au contraire dans la meilleure période : celle où tu sais qui tu es, où tu peux profiter pleinement, et où tu mérites de penser à toi autant qu’aux autres.</p>
+            <p>Je te souhaite le plus important : la santé, le bonheur, la paix, et plein de moments précieux avec ceux qui t’aiment.</p>
+            <p>Alors aujourd’hui, on fête l’homme que tu es, et tout ce que tu représentes pour nous.</p>
+            
+            <p style="text-align: right; margin-top: 40px; padding-bottom: 20px; font-style: italic;">Joyeux anniversaire Papa.</p>
+        </div>
+    </div>
+
+    <script>
+        function createSingleHeart() {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = '❤';
+            h.style.left = (Math.random() * 95) + 'vw'; /* Évite les coeurs collés au bord droit */
+            h.style.fontSize = (Math.random() * 12 + 10) + 'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }
+
+        function openEnvelope() {
+            const card = document.getElementById('card');
+            if (!card.classList.contains('is-open')) {
+                card.classList.add('is-open');
+                
+                createSingleHeart();
+                setInterval(createSingleHeart, 350);
+            }
+        }
+    </script>
+</body>
+</html>
